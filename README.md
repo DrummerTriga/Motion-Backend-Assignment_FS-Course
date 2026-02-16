@@ -82,13 +82,13 @@ Running without Docker
 
 Environment Variables
 
-DJANGO_SECRET_KEY - Django secret key
-DJANGO_DEBUG - True/False for debug mode
-DATABASE_NAME - PostgreSQL database name
-DATABASE_USER - PostgreSQL user
-DATABASE_PASSWORD - PostgreSQL password
-DATABASE_HOST - Database host (e.g., db)
-DATABASE_PORT - Database port (default: 5432)
+DJANGO_SECRET_KEY - Django secret key;
+DJANGO_DEBUG - True/False for debug mode;
+DATABASE_NAME - PostgreSQL database name;
+DATABASE_USER - PostgreSQL user;
+DATABASE_PASSWORD - PostgreSQL password;
+DATABASE_HOST - Database host (e.g., db);
+DATABASE_PORT - Database port (default: 5432).
 
 Thanks for both visitig my profile and exploring my experiences during the Full Stack Development Course!
 
