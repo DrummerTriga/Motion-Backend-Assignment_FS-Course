@@ -48,37 +48,37 @@ cd <project-folder>
 
 2. Build and start the containers:
 
-docker-compose up --build
+   docker-compose up --build
 
 3. The backend API will be available at:
 
-http://localhost:8000
+   http://localhost:8000
 
 4. Swagger API docs:
 
-http://localhost:8000/swagger/
+   http://localhost:8000/swagger/
 
 Running without Docker
 
 1. Install dependencies from requirements.yml:
 
-pip install -r requirements.txt
+   pip install -r requirements.txt
 
 2. Apply migrations:
 
-python manage.py migrate
+   python manage.py migrate
 
 3. Create a superuser (optional):
 
-python manage.py createsuperuser
+   python manage.py createsuperuser
 
 4. Start the server:
 
-python manage.py runserver
+   python manage.py runserver
 
 5. The backend API will be available at:
 
-http://127.0.0.1:8000/
+   http://127.0.0.1:8000/
 
 Environment Variables
 
