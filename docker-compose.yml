@@ -1,0 +1,24 @@
+services:
+  backend:
+    image: registry.gitlab.propulsion-home.ch/full-stack/batch-34-oct-2025/motion-backend-assignments/who-is-jason:latest
+    ports:
+      - "8000:8000"
+    command: "sh /scripts/dev.sh"
+    env_file:
+      - ./envs/dev.env
+    volumes:
+      - ./backend:/backend
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:18.1
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./envs/dev.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+
+volumes:
+  postgres_data:

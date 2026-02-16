@@ -1,0 +1,62 @@
+x-postgres-environment: &postgres-environment
+  POSTGRES_DB:
+  POSTGRES_HOST:
+  POSTGRES_PASSWORD:
+  POSTGRES_PORT:
+  POSTGRES_USER:
+
+x-django-environment: &django-environment
+  DJANGO_DEBUG:
+  DJANGO_SECRET_KEY:
+
+x-email-environment: &email-environment
+  DEFAULT_FROM_EMAIL:
+  EMAIL_USE_TLS:
+  EMAIL_HOST:
+  EMAIL_HOST_USER:
+  EMAIL_HOST_PASSWORD:
+  EMAIL_PORT:
+
+services:
+  backend:
+    image: registry.gitlab.propulsion-home.ch/full-stack/batch-34-oct-2025/motion-backend-assignments/who-is-jason:master
+    command: "sh /scripts/prod.sh" # Command to keep the container running so we can access it.
+    environment:
+      <<:
+        - *postgres-environment
+        - *django-environment
+        - *email-environment
+    volumes:
+      - static_files:/static-files
+      - media_files:/media-files
+      - frontend_build:/frontend/dist
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:18.1
+    ports:
+      - "5432:5432"
+    environment:
+      <<:
+        - *postgres-environment
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - static_files:/static-files
+      - media_files:/media-files
+      - ./nginx:/etc/nginx/conf.d/
+      - frontend_build:/frontend-build
+      - /etc/letsencrypt:/etc/letsencrypt
+
+volumes:
+  postgres_data:
+  static_files:
+  media_files:
+  frontend_build:
